@@ -1,0 +1,47 @@
+<!-- res/drawable/bg_torre_ahorcado.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="220dp"
+    android:viewportWidth="220"
+    android:viewportHeight="220">
+
+    <!-- Base suelo -->
+    <path
+        android:strokeWidth="8"
+        android:strokeColor="#7A7A7A"
+        android:fillColor="#00000000"
+        android:pathData="M30,200 L190,200" />
+
+    <!-- Mástil vertical (torre simplificada) -->
+    <path
+        android:strokeWidth="10"
+        android:strokeColor="#606060"
+        android:fillColor="#00000000"
+        android:pathData="M70,200 L70,40" />
+
+    <!-- Viga superior -->
+    <path
+        android:strokeWidth="10"
+        android:strokeColor="#606060"
+        android:fillColor="#00000000"
+        android:pathData="M70,40 L160,40" />
+
+    <!-- Soga corta que cuelga de la viga -->
+    <path
+        android:strokeWidth="6"
+        android:strokeColor="#5A5A5A"
+        android:fillColor="#00000000"
+        android:pathData="M150,40 L150,70" />
+
+    <!-- Triangulación de la torre (diagonales) -->
+    <path
+        android:strokeWidth="4"
+        android:strokeColor="#8A8A8A"
+        android:fillColor="#00000000"
+        android:pathData="M70,170 L95,145 L70,120 L95,95 L70,70" />
+    <path
+        android:strokeWidth="4"
+        android:strokeColor="#8A8A8A"
+        android:fillColor="#00000000"
+        android:pathData="M70,170 L45,145 L70,120 L45,95 L70,70" />
+</vector>

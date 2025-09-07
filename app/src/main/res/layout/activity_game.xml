@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pantalla principal del juego del ahorcado.
+  Estructura general: AppBar → fila de tema/joker → área de dibujo → palabra → teclado → botón "Nuevo juego".
+  Nota: Mantengo medidas y visibilidades tal cual, solo agrego comentarios para que sea fácil de mantener.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!--
+      App Bar (Toolbar de Material).
+      - title: viene de strings (mejor para i18n).
+      - menu: acciones específicas del juego (definidas en res/menu/menu_game).
+    -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/title_teleahorcado"
+        app:menu="@menu/menu_game"/>
+
+    <!--
+      Fila superior: muestra el tema actual y, al lado derecho, el comodín (botón + contador).
+      - Uso un "spacer" con layout_weight=1 para empujar el bloque del comodín hacia la derecha.
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Etiqueta del tema elegido (ej. "Animales", "Países", etc.). -->
+        <TextView
+            android:id="@+id/tvTema"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tema_label"
+            android:textStyle="bold" />
+
+        <!-- Spacer flexible: ocupa todo el espacio disponible entre el tema y el bloque del comodín. -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Bloque del comodín: botón para usarlo + contador visible al costado. -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Botón para activar el “joker” (por ejemplo, revelar una letra). -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnJoker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/joker_star"
+                android:contentDescription="@string/cd_use_joker" />
+
+            <!-- Contador de comodines disponibles (ej. "x3"). -->
+            <TextView
+                android:id="@+id/tvJoker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/joker_count_default"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!--
+      Área de dibujo (FrameLayout) donde compongo:
+      - Fondo (antena/torre).
+      - Piezas del “muñeco” del ahorcado (se van mostrando según los fallos).
+      Nota: uso visibility="gone" para ocultar cada parte hasta que toque mostrarla.
+    -->
+    <FrameLayout
+        android:id="@+id/drawArea"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_marginTop="8dp">
+
+        <!-- Fondo: la torre/antena con soga. Tamaño fijo para que las piezas calcen visualmente. -->
+        <ImageView
+            android:id="@+id/imgAntena"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_gravity="center"
+            android:src="@drawable/antenna_sinfondo"
+            android:contentDescription="@string/cd_antenna" />
+
+        <!-- 1) Cabeza: aparece al primer fallo (coordenadas pensadas para alinearse con la antena). -->
+        <ImageView
+            android:id="@+id/part1_head"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="70dp"
+            android:translationX="40dp"
+            android:src="@drawable/head_circle"
+            android:visibility="gone"
+            android:contentDescription="@string/cd_head" />
+
+        <!-- 2) Torso: se pinta como un rectángulo vertical. -->
+        <ImageView
+            android:id="@+id/part2_torso"
+            android:layout_width="6dp"
+            android:layout_height="58dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="98dp"
+            android:translationX="40dp"
+            android:background="#444444"
+            android:visibility="gone"
+            android:contentDescription="@string/cd_torso" />
+
+        <!-- 3) Brazo derecho: un rectángulo rotado levemente para dar efecto. -->
+        <ImageView
+            android:id="@+id/part3_arm_r"
+            android:layout_width="48dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="112dp"
+            android:translationX="68dp"
+            android:rotation="20"
+            android:background="#444444"
+            android:visibility="gone"
+            android:contentDescription="@string/cd_arm_r" />
+
+        <!-- 4) Brazo izquierdo: simétrico del derecho, rotación negativa. -->
+        <ImageView
+            android:id="@+id/part4_arm_l"
+            android:layout_width="48dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="112dp"
+            android:translationX="12dp"
+            android:rotation="-20"
+            android:background="#444444"
+            android:visibility="gone"
+            android:contentDescription="@string/cd_arm_l" />
+
+        <!-- 5) Pierna izquierda: arranca un poco más a la izquierda que el torso. -->
+        <ImageView
+            android:id="@+id/part5_leg_l"
+            android:layout_width="6dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="150dp"
+            android:translationX="30dp"
+            android:background="#444444"
+            android:visibility="gone"
+            android:contentDescription="@string/cd_leg_l" />
+
+        <!-- 6) Pierna derecha: simétrica de la izquierda. -->
+        <ImageView
+            android:id="@+id/part6_leg_r"
+            android:layout_width="6dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="150dp"
+            android:translationX="50dp"
+            android:background="#444444"
+            android:visibility="gone"
+            android:contentDescription="@string/cd_leg_r" />
+    </FrameLayout>
+
+    <!--
+      Texto grande que muestra la palabra en progreso (p. ej., "H _ L A").
+      - textSize 24sp para visibilidad.
+      - suele actualizarse desde código al acertar/fallar letras.
+    -->
+    <TextView
+        android:id="@+id/tvPalabra"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/palabra_placeholder"
+        android:textSize="24sp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp" />
+
+    <!--
+      Contenedor con scroll para el “teclado” de letras A–Z.
+      - Uso NestedScrollView para que no se corte en pantallas pequeñas.
+      - Se reparte el espacio vertical con layout_weight=1 (crece/encoge según alto disponible).
+    -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/lettersScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <!--
+          Grid de botones/letras que se agrega desde código.
+          - columnCount=6: 6 columnas para una grilla compacta.
+          - padding sutil para que no se vea “apretado”.
+        -->
+        <GridLayout
+            android:id="@+id/gridLetters"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="6"
+            android:paddingHorizontal="8dp"
+            android:paddingTop="8dp" />
+    </androidx.core.widget.NestedScrollView>
+
+    <!--
+      Botón para iniciar un nuevo juego.
+      - Lo habitual: resetear contadores, ocultar piezas, regenerar palabra y limpiar teclado.
+    -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNuevo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/nuevo_juego" />
+
+</LinearLayout>

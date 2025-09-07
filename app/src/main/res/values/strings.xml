@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Lab1_20210779</string>
+    <string name="title_teleahorcado">TeleAhorcado</string>
+    <string name="tema_label">Tema</string>
+    <string name="joker_star">⭐</string>
+    <string name="cd_use_joker">Usar comodín</string>
+    <string name="joker_count_default">0/0</string>
+    <string name="cd_antenna">Antena</string>
+    <string name="cd_head">Cabeza</string>
+    <string name="cd_torso">Torso</string>
+    <string name="cd_arm_r">Brazo derecho</string>
+    <string name="cd_arm_l">Brazo izquierdo</string>
+    <string name="cd_leg_l">Pierna izquierda</string>
+    <string name="cd_leg_r">Pierna derecha</string>
+    <string name="palabra_placeholder">_ _ _ _</string>
+    <string name="nuevo_juego">Nuevo Juego</string>
+    <!-- Estadísticas -->
+    <string name="menu_estadisticas">Estadísticas</string>
+    <string name="title_estadisticas">Estadísticas</string>
+    <string name="partidas_label">Partidas:</string>
+    <string name="label_jugador">Jugador:</string>
+    <string name="label_inicio">Inicio:</string>
+    <string name="label_cantidad_partidas">Cantidad de partidas:</string>
+</resources>

@@ -1,0 +1,10 @@
+<!-- res/drawable/head_circle.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#222222"
+        android:pathData="M12,2 a10,10 0 1,0 0.0001,0" />
+</vector>
